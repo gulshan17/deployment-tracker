@@ -1,6 +1,7 @@
 package com.gulshan17.deployment_tracker.controller;
 
 import com.gulshan17.deployment_tracker.entity.Deployment;
+import com.gulshan17.deployment_tracker.exception.DeploymentNotFoundException;
 import com.gulshan17.deployment_tracker.service.DeploymentService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,5 +46,23 @@ class DeploymentControllerTest {
                 .andExpect(
                         jsonPath("$.id")
                                 .value("deploy_1"));
+    }
+
+    @Test
+    void shouldReturnJsonApiErrorWhenDeploymentNotFound() throws Exception {
+
+        when(deploymentService.findById("deploy_999"))
+                .thenThrow(new DeploymentNotFoundException(
+                        "Deployment not found: deploy_999"));
+
+        mockMvc.perform(
+                        get("/deployments/deploy_999"))
+                .andExpect(status().isNotFound())
+                .andExpect(
+                        jsonPath("$.status")
+                                .value(404))
+                .andExpect(
+                        jsonPath("$.message")
+                                .value("Deployment not found: deploy_999"));
     }
 }

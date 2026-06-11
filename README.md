@@ -58,6 +58,13 @@ src/main/java/com/gulshan17/deployment_tracker
 
 ---
 
+## Prerequisites
+
+- Java 21 or later (`java -version` to verify)
+- No Maven installation needed — the project uses the Maven wrapper (`./mvnw`, or `mvnw.cmd` on Windows)
+
+---
+
 ## Running the Application
 
 ### Clone the Repository
@@ -106,7 +113,7 @@ Connection Details:
 ```text
 JDBC URL : jdbc:h2:mem:deploymentdb
 Username : user
-Password : password123
+Password : password
 ```
 
 ---
@@ -200,8 +207,13 @@ Response:
 404 Not Found
 ```
 
-```text
-Deployment not found: deploy_999
+```json
+{
+  "status": 404,
+  "error": "Not Found",
+  "message": "Deployment not found: deploy_999",
+  "timestamp": "2026-06-11T10:15:30Z"
+}
 ```
 
 ---

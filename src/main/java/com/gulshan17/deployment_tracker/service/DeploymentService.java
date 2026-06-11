@@ -53,6 +53,10 @@ public class DeploymentService {
         List<Deployment> deployments =
                 deploymentDAO.findAll();
 
+        if (deployments.isEmpty()) {
+            return new DeploymentMetrics(0, 0.0, 0.0, 0);
+        }
+
         long totalDeployments =
                 deployments.size();
 

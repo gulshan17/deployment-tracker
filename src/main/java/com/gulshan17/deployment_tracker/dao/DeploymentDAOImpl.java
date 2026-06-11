@@ -44,7 +44,7 @@ public class DeploymentDAOImpl implements DeploymentDAO {
 
         TypedQuery<Deployment> query =
                 entityManager.createQuery(
-                        "FROM Deployment d WHERE d.service = :service",
+                        "FROM Deployment d WHERE UPPER(d.service) = UPPER(:service)",
                         Deployment.class
                 );
 
@@ -58,7 +58,7 @@ public class DeploymentDAOImpl implements DeploymentDAO {
 
         TypedQuery<Deployment> query =
                 entityManager.createQuery(
-                        "FROM Deployment d WHERE d.status = :status",
+                        "FROM Deployment d WHERE UPPER(d.status) = UPPER(:status)",
                         Deployment.class
                 );
 
@@ -77,8 +77,8 @@ public class DeploymentDAOImpl implements DeploymentDAO {
                 entityManager.createQuery(
                         """
                         FROM Deployment d
-                        WHERE d.service = :service
-                        AND d.status = :status
+                        WHERE UPPER(d.service) = UPPER(:service)
+                        AND UPPER(d.status) = UPPER(:status)
                         """,
                         Deployment.class
                 );
